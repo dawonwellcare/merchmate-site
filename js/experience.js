@@ -85,13 +85,18 @@
   triggers.forEach(a => { a.setAttribute('aria-expanded','false'); a.setAttribute('aria-controls',band.id); });
   let current = -1;
   let suppressFocus = false;
+  // Keep the whole dropdown active across the guide flyout's padding and diagonal paths.
+  let closeTimer;
+  const cancelClose = () => { clearTimeout(closeTimer); closeTimer = undefined; };
   const close = () => {
+    cancelClose();
     band.hidden = true;
     header.classList.remove('mm-band-open');
     triggers.forEach(a => a.setAttribute('aria-expanded','false'));
     current = -1;
   };
   const open = i => {
+    cancelClose();
     if (!isDesktop()) return;
     if (current === i && !band.hidden) return;
     current = i;
@@ -114,7 +119,7 @@
       const flyout = more.querySelector('.mm-guide-flyout');
       const show = value => { flyout.hidden = !value; button.setAttribute('aria-expanded',String(value)); };
       more.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') show(true); });
-      more.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && !more.contains(document.activeElement)) show(false); });
+      // Do not hide on leaving the button: the flyout stays open throughout this dropdown.
       more.addEventListener('focusin', () => show(true));
       more.addEventListener('focusout', e => { if (!more.contains(e.relatedTarget)) show(false); });
       button.addEventListener('click', () => show(button.getAttribute('aria-expanded') !== 'true'));
@@ -132,7 +137,12 @@
       }
     });
   });
-  header.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') close(); });
+  header.addEventListener('pointerenter', cancelClose);
+  header.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'touch') return;
+    cancelClose();
+    closeTimer = setTimeout(close, 250);
+  });
   header.addEventListener('focusout', e => { if (!header.contains(e.relatedTarget)) close(); });
   header.addEventListener('keydown', e => {
     if (e.key === 'Escape' && current >= 0) {
