@@ -1,6 +1,6 @@
 /* 크림 단색 스튜디오 사진. 원본/연출 사진은 modal photos에 별도 보존. */
 window.MERCH_CATALOG = {
-  "version": "20261115-studio4",
+  "version": "20261202-market-sahmyook",
   "groups": [
     "봉제인형",
     "키링",
@@ -805,17 +805,53 @@ window.MERCH_CATALOG = {
       "original": "images/web/client-mungtae.webp",
       "scene": "",
       "clean": "images/web/bg-client-mungtae.jpg",
-      "thumb": "images/web/studio-g/l/W031.jpg",
+      "thumb": "images/web/updates/market-mungtae-01.jpg",
       "edited": true,
       "index": 30,
       "photos": [
         {
+          "src": "images/web/updates/market-mungtae-01.jpg",
+          "label": "제품사진 1"
+        },
+        {
+          "src": "images/web/updates/market-mungtae-02.jpg",
+          "label": "제품사진 2"
+        },
+        {
+          "src": "images/web/updates/market-mungtae-03.jpg",
+          "label": "제품사진 3"
+        },
+        {
+          "src": "images/web/updates/market-mungtae-04.jpg",
+          "label": "제품사진 4"
+        },
+        {
+          "src": "images/web/updates/market-mungtae-05.jpg",
+          "label": "제품사진 5"
+        },
+        {
+          "src": "images/web/updates/market-mungtae-06.jpg",
+          "label": "제품사진 6"
+        },
+        {
+          "src": "images/web/updates/market-mungtae-07.jpg",
+          "label": "제품사진 7"
+        },
+        {
+          "src": "images/web/updates/market-mungtae-08.jpg",
+          "label": "제품사진 8"
+        },
+        {
+          "src": "images/web/updates/market-mungtae-09.jpg",
+          "label": "제품사진 9"
+        },
+        {
           "src": "images/web/studio-g/o/W031_o.jpg",
-          "label": "제품사진"
+          "label": "기존 제품사진"
         },
         {
           "src": "images/web/client-mungtae.webp",
-          "label": "원본사진"
+          "label": "기존 원본사진"
         }
       ]
     },
