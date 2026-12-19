@@ -99,3 +99,6 @@
 }
 
 @media(min-width:901px){.mm-nav-band.mm-flyout-left .mm-band-more>button span{transform:rotate(180deg)}}
+
+/* 2026-12-19: foldable widths (646-900px) hero fill, 280px contact overflow */
+@media(max-width:900px){#visual .slide .img.hero1114{background-size:cover;background-repeat:no-repeat}.contact{grid-template-columns:minmax(0,1fr)}.contact-info li{overflow-wrap:anywhere}}
